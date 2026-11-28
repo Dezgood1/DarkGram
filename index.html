@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой мессенджер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Экран входа -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-box">
+      <div class="login-logo">💬</div>
+      <h1>Мой мессенджер</h1>
+      <p>Представьтесь, чтобы войти</p>
+      <input id="name-input" type="text" maxlength="20" placeholder="Ваше имя" autocomplete="off">
+      <button id="login-btn">Войти</button>
+    </div>
+  </div>
+
+  <!-- Чат -->
+  <div id="chat-screen" class="chat hidden">
+    <aside class="sidebar">
+      <div class="sidebar-title">Чаты</div>
+      <div class="channel active" data-channel="general">
+        <div class="channel-avatar">#</div>
+        <div>Общий</div>
+      </div>
+      <div class="sidebar-subtitle">Онлайн</div>
+      <ul id="user-list"></ul>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="channel-avatar small">#</div>
+        <div>
+          <div class="chat-name">Общий</div>
+          <div class="chat-status" id="online-count">0 онлайн</div>
+        </div>
+      </header>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="message-form" class="message-form">
+        <input id="message-input" type="text" placeholder="Написать сообщение..." autocomplete="off" maxlength="1000">
+        <button type="submit" title="Отправить">➤</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
